@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: pixelsmart-api
+    runtime: docker
+    dockerfilePath: ./infrastructure/docker/Dockerfile.api
+    dockerContext: .
+    healthCheckPath: /v1/health
+    envVars:
+      - key: PORT
+        value: "4100"
+      - key: CORS_ORIGIN
+        value: https://pixelsmart.vercel.app
+      - key: SUPABASE_URL
+        value: https://dykdbwvmawerjpewsiou.supabase.co
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: RATE_LIMIT_MAX_PER_MIN
+        value: "120"

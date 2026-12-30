@@ -1,0 +1,35 @@
+FROM node:22-bookworm-slim
+
+WORKDIR /app
+
+COPY package.json package-lock.json tsconfig.base.json ./
+COPY packages/shared-types/package.json packages/shared-types/
+COPY packages/image-engine/package.json packages/image-engine/
+COPY apps/api/package.json apps/api/
+
+RUN npm ci \
+  --workspace=@pixelsmart/shared-types \
+  --workspace=@pixelsmart/image-engine \
+  --workspace=@pixelsmart/api \
+  --include-workspace-root
+
+COPY packages/shared-types packages/shared-types
+COPY packages/image-engine packages/image-engine
+COPY apps/api apps/api
+
+RUN npm run build -w @pixelsmart/shared-types \
+ && npm run build -w @pixelsmart/image-engine \
+ && npm run build -w @pixelsmart/api
+
+ENV NODE_ENV=production
+ENV PORT=4100
+ENV PIXELSMART_STORAGE_DIR=/data/storage
+
+RUN mkdir -p /data/storage
+VOLUME ["/data/storage"]
+EXPOSE 4100
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:4100/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+
+CMD ["node", "apps/api/dist/server.js"]

@@ -1,0 +1,54 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    restart: unless-stopped
+    ports:
+      - "${PORT:-4100}:4100"
+    environment:
+      PORT: 4100
+      PIXELSMART_STORAGE_DIR: /data/storage
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:-}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      PIXELSMART_API_KEY: ${PIXELSMART_API_KEY:-}
+      RATE_LIMIT_MAX_PER_MIN: ${RATE_LIMIT_MAX_PER_MIN:-120}
+    volumes:
+      - pixelsmart_storage:/data/storage
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.dashboard
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${DASHBOARD_PORT:-8080}:80"
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["db"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pixelsmart}
+      POSTGRES_USER: ${POSTGRES_USER:-pixelsmart}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_production}
+    volumes:
+      - pixelsmart_pg:/var/lib/postgresql/data
+      - ./infrastructure/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["db"]
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  pixelsmart_storage:
+  pixelsmart_pg:

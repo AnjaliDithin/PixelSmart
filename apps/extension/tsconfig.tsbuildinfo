@@ -1,0 +1,1 @@
+{"root":["./src/background.ts","./src/compress.ts","./src/content.ts","./src/figmaoverlay.ts","./src/icons.ts","./src/svg.ts","./src/svgembedded.ts","./src/vite-env.d.ts","./src/popup/popupapp.tsx","./src/popup/main.tsx","./src/popup/optimizer.ts"],"version":"5.9.3"}

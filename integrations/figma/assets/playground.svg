@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset="0.5" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14532d"/>
+      <stop offset="1" stop-color="#052e16"/>
+    </linearGradient>
+    <linearGradient id="product" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="1" stop-color="#fdba74"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="0.55" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+
+  <g id="Instructions">
+    <rect width="1600" height="1000" fill="#f8fafc"/>
+    <g id="Logo" transform="translate(80 64) scale(0.125)">
+      <rect width="512" height="512" rx="116" fill="url(#brand)"/>
+      <path fill="#fff" d="M150 104h212a46 46 0 0 1 46 46v68a24 24 0 0 1-24 24H266a24 24 0 0 0-24 24v118a24 24 0 0 1-24 24h-68a46 46 0 0 1-46-46V150a46 46 0 0 1 46-46z"/>
+      <rect x="282" y="282" width="126" height="126" rx="34" fill="#f59e0b"/>
+    </g>
+    <text x="160" y="100" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700" fill="#0f172a">PixelSmart playground</text>
+    <text x="160" y="132" font-family="Inter, Arial, sans-serif" font-size="18" fill="#64748b">1. Select one of the frames below   2. Run PixelSmart   3. Pick a format and sizes, then Export</text>
+  </g>
+
+  <g id="Hero banner" transform="translate(80 190)">
+    <rect width="880" height="440" rx="20" fill="url(#sky)"/>
+    <circle cx="660" cy="170" r="90" fill="url(#sun)"/>
+    <path d="M0 330 Q220 220 440 320 T880 290 V420 a20 20 0 0 1-20 20 H20 a20 20 0 0 1-20-20z" fill="url(#hill)"/>
+    <text x="56" y="120" font-family="Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="#fff">Summer sale</text>
+    <text x="56" y="170" font-family="Inter, Arial, sans-serif" font-size="24" fill="#e0e7ff">Try WebP or AVIF at 2x</text>
+  </g>
+
+  <g id="Product card" transform="translate(1020 190)">
+    <rect width="500" height="440" rx="20" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="20" y="20" width="460" height="260" rx="14" fill="url(#product)"/>
+    <ellipse cx="250" cy="240" rx="110" ry="18" fill="#000" opacity="0.12"/>
+    <rect x="175" y="90" width="150" height="150" rx="30" fill="#7c3aed"/>
+    <rect x="205" y="120" width="90" height="90" rx="18" fill="#c4b5fd"/>
+    <text x="28" y="330" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Product card</text>
+    <text x="28" y="368" font-family="Inter, Arial, sans-serif" font-size="20" fill="#64748b">Export as JPEG or WebP</text>
+    <rect x="28" y="390" width="140" height="36" rx="10" fill="#2563eb"/>
+    <text x="54" y="414" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff">Add to cart</text>
+  </g>
+
+  <g id="Icons" transform="translate(80 690)">
+    <rect width="1440" height="240" rx="20" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="32" y="52" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Icons: export as SVG</text>
+    <g id="Icon home" transform="translate(40 90)" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 56 L60 14 L108 56 V112 H12 Z"/><path d="M46 112 V78 H74 V112"/>
+    </g>
+    <g id="Icon heart" transform="translate(220 90)">
+      <path d="M60 112 C10 76 4 44 20 26 C36 8 56 14 60 32 C64 14 84 8 100 26 C116 44 110 76 60 112 Z" fill="#ec4899"/>
+    </g>
+    <g id="Icon star" transform="translate(400 90)">
+      <path d="M60 6 L76 42 L116 46 L86 72 L95 112 L60 91 L25 112 L34 72 L4 46 L44 42 Z" fill="#f59e0b"/>
+    </g>
+    <g id="Icon bolt" transform="translate(580 90)">
+      <path d="M70 4 L18 68 H56 L46 116 L102 48 H62 Z" fill="#7c3aed"/>
+    </g>
+    <g id="Icon check" transform="translate(760 90)">
+      <circle cx="60" cy="60" r="54" fill="#22c55e"/>
+      <path d="M34 62 L52 80 L88 42" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

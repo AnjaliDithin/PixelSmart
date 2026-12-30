@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PixelSmart</title>
+    <style>
+      :root {
+        --bg: var(--figma-color-bg, #ffffff);
+        --bg2: var(--figma-color-bg-secondary, #f5f5f5);
+        --hover: var(--figma-color-bg-hover, #f0f0f0);
+        --text: var(--figma-color-text, #111827);
+        --muted: var(--figma-color-text-secondary, #6b7280);
+        --line: var(--figma-color-border, #e5e7eb);
+        --brand: var(--figma-color-bg-brand, #2563eb);
+        --on-brand: var(--figma-color-text-onbrand, #ffffff);
+        --brand-text: var(--figma-color-text-brand, #2563eb);
+        --good: var(--figma-color-text-success, #15803d);
+        --bad: var(--figma-color-text-danger, #b91c1c);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 12px/1.45 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
+      button, input, select { font: inherit; color: inherit; }
+      :focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+      svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+      svg.ic.sm { width: 13px; height: 13px; }
+      svg.ic.lg { width: 20px; height: 20px; }
+
+      .app { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+      header { display: flex; align-items: center; gap: 9px; }
+      .logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; display: grid; place-items: center; }
+      .logo svg { fill: currentColor; stroke: none; width: 14px; height: 14px; }
+      header .brand { flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(79, 70, 229, 0.35)); }
+      header strong { display: block; font-size: 13px; }
+      header small { color: var(--muted); font-size: 11px; }
+
+      .sel { display: flex; gap: 9px; align-items: center; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg2); color: var(--muted); }
+      .sel.on { color: var(--brand-text); border-color: var(--brand); }
+      .sel div { min-width: 0; }
+      .sel strong { display: block; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+      .field { display: flex; flex-direction: column; gap: 6px; }
+      .lbl { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 11.5px; }
+      .lbl output { color: var(--brand-text); }
+      .lbl .link { font-weight: 500; }
+      .chips { display: grid; gap: 4px; }
+      .chips.c5 { grid-template-columns: repeat(5, 1fr); }
+      .chip { border: 1px solid var(--line); background: var(--bg); border-radius: 7px; padding: 6px 2px; font-weight: 600; cursor: pointer; }
+      .chip:hover { background: var(--hover); }
+      .chip.active { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+      .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; background: var(--bg2); border-radius: 9px; }
+      .seg button { display: flex; align-items: center; justify-content: center; gap: 6px; border: none; background: transparent; padding: 7px; border-radius: 7px; font-weight: 600; color: var(--muted); cursor: pointer; }
+      .seg button.active { background: var(--bg); color: var(--brand-text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+      input[type="range"] { width: 100%; margin: 0; accent-color: var(--brand); }
+      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      select, .size-row input { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; background: var(--bg); color: var(--text); font: inherit; }
+      select { cursor: pointer; }
+      .size-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; color: var(--muted); font-weight: 600; }
+      .lbl .hint { font-weight: 400; }
+      .hint { color: var(--muted); font-size: 11px; }
+
+      .btn { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; border: none; border-radius: 9px; padding: 10px; background: var(--brand); color: var(--on-brand); font-weight: 600; cursor: pointer; }
+      .btn:hover:not(:disabled) { filter: brightness(1.08); }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn.ghost { background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+      .link { background: none; border: none; color: var(--brand-text); cursor: pointer; padding: 0; font-size: 11px; }
+      .icon-btn { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; border: none; background: var(--brand); color: var(--on-brand); text-decoration: none; flex-shrink: 0; }
+
+      .msg { display: flex; gap: 7px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); }
+      .msg.err { color: var(--bad); }
+      .summary { display: flex; gap: 9px; align-items: center; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); color: var(--good); }
+      .summary strong { display: block; font-size: 13px; }
+      .summary small { color: var(--muted); }
+      ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 190px; overflow-y: auto; }
+      li { display: flex; align-items: center; gap: 9px; padding: 6px; border: 1px solid var(--line); border-radius: 9px; }
+      li img { width: 34px; height: 34px; object-fit: contain; border-radius: 6px; background: var(--bg2); flex-shrink: 0; }
+      li .meta { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+      li .meta strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      li .meta small { color: var(--muted); }
+      .good { color: var(--good); font-weight: 600; }
+      [hidden] { display: none !important; }
+
+      /* File names panel */
+      details.names { border: 1px solid var(--line); border-radius: 9px; padding: 0 10px; }
+      details.names summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; cursor: pointer; font-weight: 600; font-size: 11.5px; list-style: none; }
+      details.names summary::-webkit-details-marker { display: none; }
+      details.names summary .preview { font-weight: 500; color: var(--brand-text); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 62%; }
+      details.names[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+      .names-body { display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px; }
+      .chips.c4 { grid-template-columns: repeat(4, 1fr); }
+      .chips.c3 { grid-template-columns: repeat(3, 1fr); }
+      .chips.c4 .chip, .chips.c3 .chip { font-size: 11px; padding: 5px 2px; }
+      .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .row2 input { width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; background: var(--bg); font-size: 11.5px; }
+      .check { display: flex; align-items: center; gap: 7px; font-size: 11.5px; cursor: pointer; }
+      .check input { margin: 0; accent-color: var(--brand); }
+      .check.smart { margin-top: 6px; align-items: flex-start; line-height: 1.35; color: var(--muted); }
+      .check.smart strong { color: var(--text); }
+      .check.smart input { margin-top: 2px; }
+            .name-example { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; padding: 6px 8px; border-radius: 7px; background: var(--bg2); color: var(--text); word-break: break-all; white-space: pre-line; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-logo" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+      <symbol id="i-archive" viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+    </svg>
+
+    <div class="app">
+      <header>
+        <svg class="brand" width="30" height="30" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="pbA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".55" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="pbB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#pbA)"/><path fill="#fff" d="M150 104h212a46 46 0 0 1 46 46v68a24 24 0 0 1-24 24H266a24 24 0 0 0-24 24v118a24 24 0 0 1-24 24h-68a46 46 0 0 1-46-46V150a46 46 0 0 1 46-46z"/><rect x="282" y="282" width="126" height="126" rx="34" fill="url(#pbB)"/></svg>
+        <div>
+          <strong>PixelSmart</strong>
+          <small>Export &amp; compress frames</small>
+        </div>
+      </header>
+
+      <div id="sel" class="sel">
+        <svg class="ic lg" id="selIcon"><use href="#i-pen"/></svg>
+        <div>
+          <strong id="selTitle">Select a frame</strong>
+          <small id="selSub">Click frames or layers on the canvas.</small>
+        </div>
+      </div>
+
+      <div class="two">
+        <label class="field">
+          <span class="lbl">Format</span>
+          <select id="format" aria-label="Format">
+            <option value="webp">WebP</option>
+            <option value="avif">AVIF</option>
+            <option value="jpeg">JPEG</option>
+            <option value="png">PNG</option>
+            <option value="svg">SVG</option>
+          </select>
+        </label>
+        <label class="field" id="clarityField">
+          <span class="lbl">Clarity</span>
+          <select id="clarity" aria-label="Clarity">
+            <option value="1">1x (normal)</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+            <option value="3">3x</option>
+            <option value="4">4x (max)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="field">
+        <div class="lbl">Size <span class="hint">optional, keeps the shape</span></div>
+        <div class="size-row">
+          <input id="outW" type="number" min="1" max="16000" inputmode="numeric" placeholder="Width" aria-label="Width in pixels" />
+          <span aria-hidden="true">×</span>
+          <input id="outH" type="number" min="1" max="16000" inputmode="numeric" placeholder="Height" aria-label="Height in pixels" />
+        </div>
+        <span class="hint" id="sizePreview"></span>
+      </div>
+      <p class="hint" id="svgHint" hidden>SVG stays a sharp vector at any size. PixelSmart cleans the code and recompresses any image fills inside it.</p>
+
+      <div class="field">
+        <div class="lbl"><span id="qualityLabel">Quality</span><output id="qualityOut">80</output></div>
+        <input id="quality" type="range" min="10" max="100" value="80" aria-labelledby="qualityLabel" />
+        <label class="check smart" id="smartRow"><input type="checkbox" id="smartQuality" /> <span><strong>Smart quality</strong> · lowers quality per image only where you can't see the difference</span></label>
+      </div>
+
+      <div class="field" id="modeField">
+        <div class="lbl">Process</div>
+        <div class="seg" role="group" aria-label="Where to process">
+          <button type="button" class="active" data-mode="local" aria-pressed="true"><svg class="ic sm"><use href="#i-lock"/></svg> Private</button>
+          <button type="button" data-mode="cloud" aria-pressed="false"><svg class="ic sm"><use href="#i-cloud"/></svg> Cloud</button>
+        </div>
+      </div>
+
+      <details class="names" id="namesPanel">
+        <summary>File names <span class="preview" id="namePreview">hero-banner@2x.webp</span></summary>
+        <div class="names-body">
+          <div class="field">
+            <div class="lbl">Style</div>
+            <div class="chips c4" role="group" aria-label="Name style">
+              <button type="button" class="chip" data-case="kebab" aria-pressed="false">kebab-case</button>
+              <button type="button" class="chip" data-case="snake" aria-pressed="false">snake_case</button>
+              <button type="button" class="chip" data-case="camel" aria-pressed="false">camelCase</button>
+              <button type="button" class="chip" data-case="keep" aria-pressed="false">As is</button>
+            </div>
+          </div>
+          <div class="row2">
+            <input id="namePrefix" type="text" placeholder="Prefix (e.g. img-)" aria-label="Prefix" maxlength="40" />
+            <input id="nameSuffix" type="text" placeholder="Suffix (e.g. -home)" aria-label="Suffix" maxlength="40" />
+          </div>
+          <label class="check"><input type="checkbox" id="cleanNames" /> Clean Figma names ("Rectangle 39" → parent-image)</label>
+          <div class="name-example" id="nameExample" aria-live="polite"></div>
+        </div>
+      </details>
+
+      <button class="btn" id="exportBtn" disabled>
+        <svg class="ic"><use href="#i-download"/></svg><span id="exportLabel">Select a frame to export</span>
+      </button>
+
+      <div id="msg" class="msg err" role="alert" hidden>
+        <svg class="ic sm"><use href="#i-alert"/></svg><span id="msgText"></span>
+      </div>
+
+      <div id="resultsBox" hidden>
+        <div class="field">
+          <div class="summary">
+            <svg class="ic lg"><use href="#i-check"/></svg>
+            <div><strong id="sumTitle"></strong><small id="sumSub"></small></div>
+          </div>
+          <button class="btn ghost" id="zipBtn" hidden><svg class="ic"><use href="#i-archive"/></svg> Download all (ZIP)</button>
+          <ul id="results"></ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const CLOUD_API = 'https://pixelsmart.vercel.app';
+      const $ = (id) => document.getElementById(id);
+      const state = { format: 'webp', clarity: 2, outW: '', outH: '', mode: 'local', quality: 80, smart: true, count: 0, busy: false, first: null };
+      const naming = { style: 'kebab', prefix: '', suffix: '', tag: '@', omit1x: true, clean: true };
+      let lastOutputs = [];
+
+      /* naming:start — file-name rules (also run by the plugin test) */
+      const FIGMA_DEFAULT_NAME = /^(frame|group|rectangle|ellipse|vector|image|polygon|star|line|arrow|union|subtract|intersect|exclude|component|instance|section|slice|layer|text|shape)(\s+\d+)?$/i;
+      function nameWords(s) {
+        return String(s || '')
+          .normalize('NFKD').replace(/[̀-ͯ]/g, '').normalize('NFC')
+          .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+          .split(/[^\p{L}\p{M}\p{N}.]+|(?<=\D)\.|\.(?=\D)/u)
+          .map((w) => w.replace(/^\.+|\.+$/g, ''))
+          .filter(Boolean);
+      }
+      function applyStyle(words, style) {
+        if (style === 'snake') return words.join('_').toLowerCase();
+        if (style === 'camel') return words.map((w, i) => (i === 0 ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())).join('');
+        return words.join('-').toLowerCase();
+      }
+      function cleanFigmaName(name, parent, isImage) {
+        let n = String(name || '').trim().replace(/\s+copy(\s+\d+)?$/i, '');
+        if (!n || FIGMA_DEFAULT_NAME.test(n)) {
+          const kind = isImage ? 'image' : (n.replace(/\s+\d+$/, '') || 'image').toLowerCase();
+          const p = String(parent || '').trim();
+          n = p && !FIGMA_DEFAULT_NAME.test(p) ? p + ' ' + kind : kind;
+        }
+        return n;
+      }
+      const IMAGE_EXT = /\.(png|jpe?g|webp|avif|gif|svg|bmp|tiff?|heic)$/i;
+      const MAX_BASE = 80;
+      function buildBaseName(asset, opts) {
+        let raw = String(asset.name || '').trim().replace(IMAGE_EXT, '');
+        raw = opts.clean ? cleanFigmaName(raw, asset.parentName, asset.isImage) : raw;
+        if (opts.style === 'keep') {
+          let keep = (opts.prefix + raw + opts.suffix)
+            .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/\s+/g, ' ').trim()
+            .slice(0, MAX_BASE).replace(/[.\s]+$/, '');
+          if (/^(con|prn|aux|nul|com\d|lpt\d)$/i.test(keep)) keep += '-file';
+          return keep || 'figma-asset';
+        }
+        const words = [...nameWords(opts.prefix), ...nameWords(raw), ...nameWords(opts.suffix)];
+        const styled = applyStyle(words.length ? words : ['figma', 'asset'], opts.style);
+        return styled.length > MAX_BASE ? styled.slice(0, MAX_BASE).replace(/[-_.]+$/, '') : styled;
+      }
+      function sizeTag(scale, kind, opts) {
+        if (kind === 'svg' || (opts.omit1x && Number(scale) === 1)) return '';
+        return opts.tag + scale + 'x';
+      }
+      /** Size in the file name, only for a custom size: hero-1200x675.webp */
+      function dimTag(asset, custom) {
+        return custom && asset.width ? '-' + asset.width + 'x' + asset.height : '';
+      }
+      /** Unique file name: same names get -2, -3 … before the size tag. */
+      function uniqueFileName(base, tag, ext, used) {
+        let name = base + tag + '.' + ext;
+        for (let i = 2; used.has(name); i++) name = base + '-' + i + tag + '.' + ext;
+        used.add(name);
+        return name;
+      }
+      /* naming:end */
+
+      function renderNaming() {
+        document.querySelectorAll('[data-case]').forEach((b) => {
+          const on = b.dataset.case === naming.style;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        if ($('namePrefix').value !== naming.prefix) $('namePrefix').value = naming.prefix;
+        if ($('nameSuffix').value !== naming.suffix) $('nameSuffix').value = naming.suffix;
+        $('cleanNames').checked = naming.clean;
+
+        const sample = state.first || { name: 'Hero Banner', parentName: '', isImage: false };
+        const base = buildBaseName(sample, naming);
+        const ext = state.format === 'jpeg' ? 'jpg' : state.format;
+        const out = outputSize(state.first);
+        const example = base + dimTag(out || {}, isCustomSize()) + '.' + ext;
+        $('namePreview').textContent = example;
+        $('nameExample').textContent = example;
+      }
+
+      let saveTimer = 0;
+      function savePrefs() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          parent.postMessage({ pluginMessage: { type: 'save-prefs', prefs: {
+            format: state.format, clarity: state.clarity, mode: state.mode, quality: state.quality, smart: state.smart, naming,
+          } } }, '*');
+        }, 300);
+      }
+      function applyPrefs(p) {
+        if (!p || typeof p !== 'object') return;
+        if (['webp', 'avif', 'jpeg', 'png', 'svg'].includes(p.format)) state.format = p.format;
+        if ([1, 1.5, 2, 3, 4].includes(p.clarity)) state.clarity = p.clarity;
+        if (p.mode === 'local' || p.mode === 'cloud') state.mode = p.mode;
+        if (Number.isFinite(p.quality)) {
+          state.quality = Math.min(100, Math.max(10, Math.round(p.quality)));
+          $('quality').value = state.quality;
+          $('qualityOut').textContent = state.quality;
+        }
+        if (typeof p.smart === 'boolean') state.smart = p.smart;
+        const n = p.naming || {};
+        if (['kebab', 'snake', 'camel', 'keep'].includes(n.style)) naming.style = n.style;
+        if (['@', '-', '_'].includes(n.tag)) naming.tag = n.tag;
+        if (typeof n.prefix === 'string') naming.prefix = n.prefix.slice(0, 40);
+        if (typeof n.suffix === 'string') naming.suffix = n.suffix.slice(0, 40);
+        if (typeof n.omit1x === 'boolean') naming.omit1x = n.omit1x;
+        if (typeof n.clean === 'boolean') naming.clean = n.clean;
+        render();
+      }
+
+      function kb(n) { return n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB'; }
+      function iconUse(id, cls) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const s = document.createElementNS(ns, 'svg');
+        s.setAttribute('class', 'ic ' + (cls || ''));
+        const u = document.createElementNS(ns, 'use');
+        u.setAttribute('href', '#' + id);
+        s.appendChild(u);
+        return s;
+      }
+      function showError(text) {
+        $('msgText').textContent = text;
+        $('msg').hidden = !text;
+      }
+
+      function render() {
+        const isSvg = state.format === 'svg';
+        $('format').value = state.format;
+        $('clarity').value = String(state.clarity);
+        if ($('outW').value !== state.outW) $('outW').value = state.outW;
+        if ($('outH').value !== state.outH) $('outH').value = state.outH;
+        const f = state.first;
+        $('outW').placeholder = f && f.width ? f.width + ' (width)' : 'Width';
+        $('outH').placeholder = f && f.height ? f.height + ' (height)' : 'Height';
+        const out = outputSize(f);
+        $('sizePreview').textContent = out
+          ? f.width + ' × ' + f.height + ' → ' + out.width + ' × ' + out.height + ' px' + (!isSvg && state.clarity > 1 ? ' · ' + state.clarity + 'x clarity' : '') + (state.count > 1 ? ' (first layer)' : '')
+          : '';
+        document.querySelectorAll('[data-mode]').forEach((b) => {
+          const on = b.dataset.mode === state.mode;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        $('clarityField').hidden = isSvg;
+        $('modeField').hidden = isSvg;
+        $('svgHint').hidden = !isSvg;
+        const smartOn = smartApplies();
+        $('smartRow').hidden = !(state.format === 'webp' || state.format === 'jpeg') || state.mode !== 'local';
+        $('smartQuality').checked = state.smart;
+        $('qualityLabel').textContent = smartOn ? 'Max quality (Smart lowers it per image)' : 'Quality';
+        $('qualityOut').textContent = String(state.quality);
+
+        const btn = $('exportBtn');
+        btn.disabled = state.busy || state.count === 0;
+        const files = state.count;
+        $('exportLabel').textContent = state.busy
+          ? 'Working…'
+          : state.count === 0
+            ? 'Select a frame to export'
+            : 'Export ' + files + ' file' + (files > 1 ? 's' : '') + ' as ' + state.format.toUpperCase();
+        renderNaming();
+      }
+      function px(v) { const n = Math.round(Number(v)); return String(v).trim() && n >= 1 && n <= 16000 ? n : undefined; }
+      function isCustomSize() { return Boolean(px(state.outW) || px(state.outH)); }
+      /** Output size for a layer: custom width/height (shape kept) or its own size. */
+      function outputSize(layer) {
+        if (!layer || !layer.width || !layer.height) return null;
+        const w = px(state.outW), h = px(state.outH);
+        const fx = w ? w / layer.width : Infinity, fy = h ? h / layer.height : Infinity;
+        const k = Math.min(fx, fy);
+        const s = isFinite(k) && k > 0 ? k : 1;
+        return { width: Math.max(1, Math.round(layer.width * s)), height: Math.max(1, Math.round(layer.height * s)) };
+      }
+
+      /** Smart quality runs in Private mode for WebP and JPEG (PNG is lossless, AVIF/Cloud use the server). */
+      function smartApplies() {
+        return state.smart && state.mode === 'local' && (state.format === 'webp' || state.format === 'jpeg');
+      }
+      /** A setting changed: redraw and remember it. */
+      function changed() { render(); savePrefs(); }
+
+      $('format').addEventListener('change', (e) => { state.format = e.target.value; changed(); });
+      $('clarity').addEventListener('change', (e) => { state.clarity = Number(e.target.value) || 1; changed(); });
+      // Width and height stay linked to the first layer's shape.
+      $('outW').addEventListener('input', (e) => {
+        state.outW = e.target.value;
+        const f = state.first, n = Number(state.outW);
+        state.outH = f && f.width && n > 0 ? String(Math.round((n * f.height) / f.width)) : (state.outW ? state.outH : '');
+        render();
+      });
+      $('outH').addEventListener('input', (e) => {
+        state.outH = e.target.value;
+        const f = state.first, n = Number(state.outH);
+        state.outW = f && f.height && n > 0 ? String(Math.round((n * f.width) / f.height)) : (state.outH ? state.outW : '');
+        render();
+      });
+      document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { state.mode = b.dataset.mode; changed(); }));
+      $('quality').addEventListener('input', (e) => { state.quality = Number(e.target.value); $('qualityOut').textContent = state.quality; savePrefs(); });
+      $('smartQuality').addEventListener('change', (e) => { state.smart = e.target.checked; changed(); });
+      document.querySelectorAll('[data-case]').forEach((b) => b.addEventListener('click', () => { naming.style = b.dataset.case; changed(); }));
+      $('namePrefix').addEventListener('input', (e) => { naming.prefix = e.target.value; renderNaming(); savePrefs(); });
+      $('nameSuffix').addEventListener('input', (e) => { naming.suffix = e.target.value; renderNaming(); savePrefs(); });
+      $('cleanNames').addEventListener('change', (e) => { naming.clean = e.target.checked; changed(); });
+
+      $('exportBtn').addEventListener('click', () => {
+        showError('');
+        state.busy = true;
+        render();
+        parent.postMessage({ pluginMessage: { type: 'export-selection', vector: state.format === 'svg', clarity: state.clarity, width: px(state.outW), height: px(state.outH) } }, '*');
+      });
+
+      /* ---------- SVG optimizer (same rules as the PixelSmart extension) ---------- */
+      const EDITOR_NS = /^(inkscape|sodipodi|sketch|serif|i|x|graph|a|illustrator|figma|bx|vectornator)$/i;
+      const NUMERIC_ATTRS = new Set(['d','points','transform','x','y','x1','y1','x2','y2','cx','cy','r','rx','ry','width','height','viewBox','stroke-width','fx','fy','offset','dx','dy']);
+      function roundNumbers(v, p) {
+        return v.replace(/-?\d*\.\d+(?:e[-+]?\d+)?|-?\d+(?:e[-+]?\d+)?/gi, (m) => {
+          const n = Number(m);
+          if (!Number.isFinite(n)) return m;
+          if (n === 0) return m === '-0' ? '0' : m;
+          let s = String(Math.abs(n) >= 1 ? Number(n.toFixed(p)) : Number(n.toPrecision(p + 1)));
+          if (/e/i.test(s)) return m;
+          if (s === '-0') s = '0';
+          return s.replace(/^(-?)0\./, '$1.');
+        }).replace(/\s*,\s*/g, ',').replace(/\s+/g, ' ').trim();
+      }
+      function optimizeSvg(svg, quality) {
+        const p = quality >= 90 ? 3 : quality >= 60 ? 2 : 1;
+        const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+        const root = doc.documentElement;
+        if (!root || root.nodeName.toLowerCase() !== 'svg' || doc.getElementsByTagName('parsererror').length) return svg;
+        const tw = doc.createTreeWalker(root, NodeFilter.SHOW_COMMENT);
+        const comments = [];
+        while (tw.nextNode()) comments.push(tw.currentNode);
+        comments.forEach((c) => c.remove());
+        Array.from(root.getElementsByTagName('*')).forEach((el) => {
+          const pre = el.prefix || (el.nodeName.includes(':') ? el.nodeName.split(':')[0] : '');
+          if (el.localName === 'metadata' || (pre && EDITOR_NS.test(pre))) el.remove();
+        });
+        [root, ...root.getElementsByTagName('*')].forEach((el) => {
+          Array.from(el.attributes).forEach((a) => {
+            const pre = a.name.includes(':') ? a.name.split(':')[0] : '';
+            if ((pre && pre !== 'xlink' && pre !== 'xml' && (EDITOR_NS.test(pre) || (pre === 'xmlns' && EDITOR_NS.test(a.name.slice(6))))) ||
+                a.name === 'version' || a.name === 'xml:space' || a.name === 'enable-background' || a.name.startsWith('data-')) {
+              el.removeAttribute(a.name);
+            } else if (NUMERIC_ATTRS.has(a.name) && !/%|url\(/.test(a.value)) {
+              el.setAttribute(a.name, roundNumbers(a.value, a.name === 'transform' ? p + 2 : p));
+            }
+          });
+        });
+        let removed = true;
+        while (removed) {
+          removed = false;
+          root.querySelectorAll('g, defs').forEach((el) => {
+            if (!el.firstElementChild && !(el.textContent || '').trim() && (el.localName === 'defs' || el.attributes.length === 0)) { el.remove(); removed = true; }
+          });
+        }
+        return new XMLSerializer().serializeToString(root)
+          .replace(/<!--[\s\S]*?-->/g, '')
+          .replace(/>\s*[\r\n]\s*</g, '><')
+          .replace(/[\r\n\t]+/g, ' ')
+          .trim();
+      }
+
+      /* ---------- Embedded pictures inside SVG (Figma image fills are base64 PNG) ---------- */
+      async function recompressEmbeddedImages(svg, quality) {
+        if (!/data:image\/(png|jpe?g|webp|gif|bmp)/i.test(svg)) return svg;
+        const tagRe = /<image\b[^>]*>/gi;
+        const reps = new Map();
+        for (const tag of svg.match(tagRe) || []) {
+          const m = tag.match(/(?:xlink:)?href\s*=\s*(["'])data:image\/(png|jpe?g|webp|gif|bmp);base64,([^"']+)\1/i);
+          if (!m) continue;
+          try {
+            const bin = atob(m[3].replace(/\s+/g, ''));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const bmp = await createImageBitmap(new Blob([bytes], { type: 'image/' + m[2].toLowerCase().replace('jpg', 'jpeg') }));
+            const c = document.createElement('canvas');
+            c.width = bmp.width; c.height = bmp.height;
+            c.getContext('2d').drawImage(bmp, 0, 0);
+            bmp.close();
+            const webp = await new Promise((r) => c.toBlob(r, 'image/webp', quality / 100));
+            if (!webp || webp.type !== 'image/webp') continue;
+            const ob = new Uint8Array(await webp.arrayBuffer());
+            let s = '';
+            for (let i = 0; i < ob.length; i += 0x8000) s += String.fromCharCode.apply(null, ob.subarray(i, i + 0x8000));
+            const b64 = btoa(s);
+            if (b64.length < m[3].length) {
+              reps.set(tag, tag.replace(m[0], m[0].split('=')[0] + '=' + m[1] + 'data:image/webp;base64,' + b64 + m[1]));
+            }
+          } catch (e) { /* keep original picture */ }
+        }
+        return reps.size ? svg.replace(tagRe, (t) => reps.get(t) || t) : svg;
+      }
+
+      /* ---------- Exact size ---------- */
+      /** Shrinks Figma's high-resolution render to exactly w × h in ≤2× steps (sharper than one jump). */
+      async function resizeTo(bytes, w, h) {
+        const bmp = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/png' }));
+        if (bmp.width === w && bmp.height === h) { bmp.close(); return bytes; }
+        const draw = (src, cw, ch) => {
+          const c = document.createElement('canvas');
+          c.width = cw; c.height = ch;
+          const ctx = c.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(src, 0, 0, cw, ch);
+          return c;
+        };
+        let cur = draw(bmp, bmp.width, bmp.height);
+        bmp.close();
+        while (cur.width / 2 >= w && cur.height / 2 >= h) cur = draw(cur, Math.round(cur.width / 2), Math.round(cur.height / 2));
+        while (cur.width < w || cur.height < h) cur = draw(cur, Math.min(w, cur.width * 2), Math.min(h, cur.height * 2));
+        if (cur.width !== w || cur.height !== h) cur = draw(cur, w, h);
+        const blob = await new Promise((r) => cur.toBlob(r, 'image/png'));
+        return new Uint8Array(await blob.arrayBuffer());
+      }
+      /** Sets an SVG's display size (keeps a viewBox so it stays a sharp vector). */
+      function sizeSvg(text, w, h) {
+        const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+        const el = doc.documentElement;
+        if (!el || el.nodeName.toLowerCase() !== 'svg' || doc.getElementsByTagName('parsererror').length) return text;
+        const ow = parseFloat(el.getAttribute('width')) || w, oh = parseFloat(el.getAttribute('height')) || h;
+        if (!el.getAttribute('viewBox')) el.setAttribute('viewBox', '0 0 ' + ow + ' ' + oh);
+        el.setAttribute('width', String(w));
+        el.setAttribute('height', String(h));
+        return new XMLSerializer().serializeToString(el);
+      }
+
+      /* ---------- Raster encoding ---------- */
+      async function encodeLocally(bytes, format, quality) {
+        const bmp = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/png' }));
+        const canvas = document.createElement('canvas');
+        canvas.width = bmp.width;
+        canvas.height = bmp.height;
+        const ctx = canvas.getContext('2d');
+        if (format === 'jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height); } // JPEG has no transparency: use white, not black
+        ctx.drawImage(bmp, 0, 0);
+        bmp.close();
+        const encode = async (q) => {
+          const out = await new Promise((r) => canvas.toBlob(r, 'image/' + format, q / 100));
+          if (!out || out.type !== 'image/' + format) throw new Error('needs-cloud');
+          return out;
+        };
+        if (quality !== 'auto') return { blob: await encode(quality), q: quality };
+        return smartEncode(canvas, encode, Math.max(SMART_MIN, state.quality));
+      }
+
+      /* smart:start — Smart quality: lowest quality whose result still looks the same (SSIM) */
+      const SMART_MIN = 45, SMART_TARGET = 0.985, SMART_SIDE = 1280;
+      /** Luma on white, so transparent areas compare like they will be seen. */
+      function toLuma(rgba) {
+        const out = new Float32Array(rgba.length / 4);
+        for (let i = 0, j = 0; j < out.length; i += 4, j++) {
+          const l = 0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2];
+          const a = rgba[i + 3] / 255;
+          out[j] = l * a + 255 * (1 - a);
+        }
+        return out;
+      }
+      /** Structural similarity on 8×8 blocks; mixes the average with the worst 5% so small damaged areas count. */
+      function similarity(a, b, w, h) {
+        const C1 = 6.5025, C2 = 58.5225, scores = [];
+        for (let by = 0; by + 8 <= h; by += 8) {
+          for (let bx = 0; bx + 8 <= w; bx += 8) {
+            let ma = 0, mb = 0, va = 0, vb = 0, cv = 0;
+            for (let y = 0; y < 8; y++) {
+              let i = (by + y) * w + bx;
+              for (let x = 0; x < 8; x++, i++) { const p = a[i], q = b[i]; ma += p; mb += q; va += p * p; vb += q * q; cv += p * q; }
+            }
+            ma /= 64; mb /= 64; va = va / 64 - ma * ma; vb = vb / 64 - mb * mb; cv = cv / 64 - ma * mb;
+            scores.push(((2 * ma * mb + C1) * (2 * cv + C2)) / ((ma * ma + mb * mb + C1) * (va + vb + C2)));
+          }
+        }
+        if (!scores.length) return 1;
+        const mean = scores.reduce((s, v) => s + v, 0) / scores.length;
+        scores.sort((x, y) => x - y);
+        const low = scores.slice(0, Math.max(1, Math.ceil(scores.length * 0.05)));
+        const worst = low.reduce((s, v) => s + v, 0) / low.length;
+        return 0.75 * mean + 0.25 * worst;
+      }
+      /* smart:end */
+
+      function sampleLuma(src, w, h) {
+        const k = Math.min(1, SMART_SIDE / Math.max(w, h));
+        const c = document.createElement('canvas');
+        c.width = Math.max(8, Math.round(w * k)); c.height = Math.max(8, Math.round(h * k));
+        const ctx = c.getContext('2d');
+        ctx.drawImage(src, 0, 0, c.width, c.height);
+        return { luma: toLuma(ctx.getImageData(0, 0, c.width, c.height).data), w: c.width, h: c.height };
+      }
+      /** Never above the user's slider (maxQ); goes lower only while the result still looks the same. */
+      async function smartEncode(canvas, encode, maxQ) {
+        const ref = sampleLuma(canvas, canvas.width, canvas.height);
+        const score = async (blob) => {
+          const bmp = await createImageBitmap(blob);
+          const s = sampleLuma(bmp, canvas.width, canvas.height);
+          bmp.close();
+          return similarity(ref.luma, s.luma, s.w, s.h);
+        };
+        let lo = SMART_MIN, hi = maxQ - 1;
+        let best = { blob: await encode(maxQ), q: maxQ };
+        while (lo <= hi) { // quality vs. similarity rises together, so a binary search finds the lowest passing quality
+          const q = Math.round((lo + hi) / 2);
+          const blob = await encode(q);
+          if (await score(blob) >= SMART_TARGET) { if (blob.size <= best.blob.size) best = { blob, q }; hi = q - 1; }
+          else lo = q + 1;
+        }
+        return best;
+      }
+      async function encodeInCloud(asset, format, quality) {
+        const form = new FormData();
+        form.append('image', new Blob([new Uint8Array(asset.bytes)], { type: 'image/png' }), asset.name + '.png');
+        const up = await fetch(CLOUD_API + '/v1/images/upload', { method: 'POST', body: form });
+        if (!up.ok) throw new Error('Cloud upload failed (HTTP ' + up.status + ').');
+        const uploaded = await up.json();
+        const opt = await fetch(CLOUD_API + '/v1/images/optimize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ imageId: uploaded.id, formats: [format], quality }),
+        });
+        if (!opt.ok) throw new Error('Cloud optimization failed (HTTP ' + opt.status + ').');
+        const data = await opt.json();
+        try {
+          const bin = await fetch(CLOUD_API + data.variants[0].url);
+          if (!bin.ok) throw new Error('Cloud download failed (HTTP ' + bin.status + ').');
+          return await bin.blob();
+        } finally {
+          // Privacy: remove the upload from the server as soon as the result is back.
+          fetch(CLOUD_API + '/v1/images/' + encodeURIComponent(uploaded.id), { method: 'DELETE' }).catch(() => {});
+        }
+      }
+
+      /* ---------- Store-mode ZIP (no dependencies) ---------- */
+      const CRC_TABLE = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); return c >>> 0; });
+      function crc32(buf) { let c = -1; for (let i = 0; i < buf.length; i++) c = (c >>> 8) ^ CRC_TABLE[(c ^ buf[i]) & 0xff]; return (c ^ -1) >>> 0; }
+      function buildZip(entries) {
+        const enc = new TextEncoder(); const locals = []; const centrals = []; let offset = 0;
+        const used = new Set();
+        for (const entry of entries) {
+          let name = entry.filename; let i = 2;
+          while (used.has(name)) { name = entry.filename.replace(/(\.[^.]+)$/, '-' + i++ + '$1'); }
+          used.add(name);
+          const nb = enc.encode(name); const data = entry.data; const crc = crc32(data);
+          const lh = new DataView(new ArrayBuffer(30));
+          lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint32(14, crc, true);
+          lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nb.length, true);
+          locals.push(new Uint8Array(lh.buffer), nb, data);
+          const ch = new DataView(new ArrayBuffer(46));
+          ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint32(16, crc, true);
+          ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nb.length, true); ch.setUint32(42, offset, true);
+          centrals.push(new Uint8Array(ch.buffer), nb);
+          offset += 30 + nb.length + data.length;
+        }
+        const size = centrals.reduce((s, a) => s + a.length, 0);
+        const eocd = new DataView(new ArrayBuffer(22));
+        eocd.setUint32(0, 0x06054b50, true); eocd.setUint16(8, entries.length, true); eocd.setUint16(10, entries.length, true);
+        eocd.setUint32(12, size, true); eocd.setUint32(16, offset, true);
+        return new Blob([...locals, ...centrals, new Uint8Array(eocd.buffer)], { type: 'application/zip' });
+      }
+      $('zipBtn').addEventListener('click', () => {
+        if (!lastOutputs.length) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(buildZip(lastOutputs));
+        a.download = 'pixelsmart-figma-export.zip';
+        a.click();
+      });
+
+      async function handleAssets(assets) {
+        const list = $('results');
+        list.textContent = '';
+        lastOutputs = [];
+        let before = 0, after = 0;
+        const format = state.format;
+        const usedNames = new Set();
+        const opts = Object.assign({}, naming);
+        const custom = isCustomSize();
+        const smart = smartApplies();
+        let done = 0;
+
+        for (let asset of assets) {
+          const sourceBytes = asset.bytes.length;
+          let outBlob;
+          let filename;
+          let usedQ = null;
+          if (smart) $('exportLabel').textContent = 'Finding best quality… ' + (++done) + '/' + assets.length;
+          if (asset.kind === 'svg') {
+            const text = new TextDecoder().decode(new Uint8Array(asset.bytes));
+            const sized = custom && asset.width ? sizeSvg(text, asset.width, asset.height) : text;
+            const withSmallerPictures = await recompressEmbeddedImages(sized, state.quality);
+            outBlob = new Blob([optimizeSvg(withSmallerPictures, state.quality)], { type: 'image/svg+xml' });
+            filename = uniqueFileName(buildBaseName(asset, opts), dimTag(asset, custom), 'svg', usedNames);
+          } else {
+            // Figma rendered at output size × clarity: shrink to the exact size first.
+            asset = Object.assign({}, asset, { bytes: await resizeTo(asset.bytes, asset.width, asset.height) });
+            if (state.mode === 'cloud') {
+              outBlob = await encodeInCloud(asset, format, state.quality);
+            } else {
+              try {
+                const enc = await encodeLocally(asset.bytes, format, smart ? 'auto' : state.quality);
+                outBlob = enc.blob;
+                if (smart) usedQ = enc.q;
+              } catch (err) {
+                if (format !== 'avif') throw new Error('Could not encode ' + format.toUpperCase() + ' here.');
+                outBlob = await encodeInCloud(asset, format, state.quality); // AVIF needs the cloud inside Figma
+              }
+            }
+            filename = uniqueFileName(buildBaseName(asset, opts), dimTag(asset, custom), format === 'jpeg' ? 'jpg' : format, usedNames);
+          }
+
+          before += sourceBytes;
+          after += outBlob.size;
+          lastOutputs.push({ filename, data: new Uint8Array(await outBlob.arrayBuffer()) });
+
+          const url = URL.createObjectURL(outBlob);
+          const li = document.createElement('li');
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = '';
+          const meta = document.createElement('span');
+          meta.className = 'meta';
+          const t = document.createElement('strong');
+          t.textContent = filename;
+          const s = document.createElement('small');
+          const pct = sourceBytes > 0 ? Math.round(((sourceBytes - outBlob.size) / sourceBytes) * 100) : 0;
+          s.textContent = (asset.width ? asset.width + '×' + asset.height + ' · ' : '') + (usedQ ? 'q' + usedQ + ' · ' : '') + kb(outBlob.size) + ' ';
+          if (usedQ) s.title = 'Smart quality picked ' + usedQ + ': the smallest size that still looks the same';
+          const g = document.createElement('span');
+          g.className = 'good';
+          g.textContent = (pct >= 0 ? '−' : '+') + Math.abs(pct) + '%';
+          s.appendChild(g);
+          meta.append(t, s);
+          const a = document.createElement('a');
+          a.className = 'icon-btn';
+          a.href = url;
+          a.download = filename;
+          a.title = 'Download';
+          a.setAttribute('aria-label', 'Download ' + filename);
+          a.appendChild(iconUse('i-download', 'sm'));
+          li.append(img, meta, a);
+          list.appendChild(li);
+        }
+
+        const saved = before > 0 ? Math.round(((before - after) / before) * 100) : 0;
+        $('sumTitle').textContent = saved >= 0 ? saved + '% smaller' : Math.abs(saved) + '% larger (already tiny: try PNG or SVG)';
+        $('sumSub').textContent = lastOutputs.length + ' file' + (lastOutputs.length > 1 ? 's' : '') + ' · ' + kb(before) + ' → ' + kb(after);
+        $('zipBtn').hidden = lastOutputs.length < 2;
+        $('resultsBox').hidden = false;
+      }
+
+      window.onmessage = async (event) => {
+        const msg = event.data.pluginMessage;
+        if (!msg) return;
+        if (msg.type === 'selection-changed') {
+          state.count = msg.count;
+          state.first = msg.first || null;
+          $('sel').classList.toggle('on', msg.count > 0);
+          $('selIcon').firstElementChild.setAttribute('href', msg.count > 0 ? '#i-layers' : '#i-pen');
+          $('selTitle').textContent = msg.count > 0 ? msg.count + ' selected' : 'Select a frame';
+          $('selSub').textContent = msg.count > 0 ? msg.names.join(', ') + (msg.count > msg.names.length ? '…' : '') : 'Click frames or layers on the canvas.';
+          render();
+        } else if (msg.type === 'prefs') {
+          applyPrefs(msg.prefs);
+        } else if (msg.type === 'error') {
+          state.busy = false;
+          showError(msg.message);
+          render();
+        } else if (msg.type === 'exported-assets') {
+          try {
+            await handleAssets(msg.assets);
+            if (msg.skipped && msg.skipped.length) {
+              showError('Skipped (too large): ' + msg.skipped.join(', ') + '. Try a smaller size or clarity.');
+            }
+          } catch (err) {
+            showError(err && err.message ? err.message : 'Export failed.');
+          } finally {
+            state.busy = false;
+            render();
+          }
+        }
+      };
+
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "@pixelsmart/dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@jsquash/avif": "^2.1.1",
+    "@pixelsmart/shared-types": "*",
+    "fflate": "^0.8.2",
+    "imagetracerjs": "^1.2.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "upng-js": "^2.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/upng-js": "^2.1.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  }
+}

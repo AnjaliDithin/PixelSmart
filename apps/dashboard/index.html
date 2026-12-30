@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixelSmart — Compress images to WebP, AVIF, JPEG, PNG &amp; SVG</title>
+    <link rel="canonical" href="https://pixelsmart.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PixelSmart" />
+    <meta property="og:title" content="PixelSmart — Make images smaller without losing quality" />
+    <meta property="og:description" content="Compress and convert images to WebP, AVIF, JPEG, PNG or SVG. Free web app, Chrome extension and Figma plugin. Private by default." />
+    <meta property="og:url" content="https://pixelsmart.vercel.app/" />
+    <meta property="og:image" content="https://pixelsmart.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="PixelSmart: export lighter images from Figma as WebP, AVIF, JPEG, PNG or SVG" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="description" content="Compress and convert images to WebP, AVIF, JPEG, PNG or SVG in your browser or in the cloud. Includes a Chrome extension, a Figma plugin and a WordPress plugin." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PixelSmart",
+            "url": "https://pixelsmart.vercel.app/",
+            "image": "https://pixelsmart.vercel.app/og-image.jpg",
+            "description": "Compress and convert images to WebP, AVIF, JPEG, PNG or SVG in your browser. Includes a Chrome extension, a Figma plugin and a WordPress plugin.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any (web browser)",
+            "browserRequirements": "Requires JavaScript",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "featureList": [
+              "Compress JPEG, PNG, WebP, AVIF and SVG in the same format",
+              "Convert images to WebP, AVIF, JPEG, PNG or SVG",
+              "Optimize SVG code and pictures embedded inside SVGs",
+              "Export Figma frames and layers as optimized images",
+              "Private by default: images are processed in your browser"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              { "@type": "Question", "name": "Is PixelSmart free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The web app, the Chrome extension, the Figma plugin and the WordPress plugin are free to use." } },
+              { "@type": "Question", "name": "Are my images uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "Not by default. Images are compressed in your own browser and never leave your computer. Cloud mode is optional: the image is sent over HTTPS to the PixelSmart server for processing and stored only temporarily." } },
+              { "@type": "Question", "name": "Which image formats are supported?", "acceptedAnswer": { "@type": "Answer", "text": "You can compress and convert JPEG, PNG, WebP, AVIF and SVG. SVG files are cleaned and minified, pictures embedded inside SVGs are recompressed, and PNG or JPEG images can be traced into SVG vectors." } },
+              { "@type": "Question", "name": "Will compression reduce image quality?", "acceptedAnswer": { "@type": "Answer", "text": "You choose the quality with a slider and compare before and after side by side. If a compressed file would not be smaller than the original, PixelSmart keeps your original." } },
+              { "@type": "Question", "name": "Can I export images from Figma?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the PixelSmart Figma plugin, the Chrome extension on figma.com, or paste a Figma link and token on the website to export frames and layers as WebP, AVIF, JPEG, PNG or SVG." } },
+              { "@type": "Question", "name": "What is the best image format for websites?", "acceptedAnswer": { "@type": "Answer", "text": "WebP works in every modern browser and is usually much smaller than JPEG or PNG. AVIF is often smaller still. Use SVG for logos and icons, and PNG only when you need lossless pixels." } }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Static copy for crawlers and no-JavaScript visitors; React replaces it on load. -->
+      <main class="seo-fallback">
+        <h1>PixelSmart — free image compressor and converter</h1>
+        <p>Make images smaller without losing quality. Compress and convert JPEG, PNG, WebP, AVIF and SVG in your browser, privately. Nothing is uploaded unless you choose Cloud mode.</p>
+        <h2>Features</h2>
+        <ul>
+          <li>Compress images in the same format, or convert them to WebP, AVIF, JPEG, PNG or SVG</li>
+          <li>Optimize SVG code and recompress pictures embedded inside SVG files</li>
+          <li>Export Figma frames and layers as optimized images</li>
+          <li>Chrome extension, Figma plugin and WordPress plugin</li>
+        </ul>
+        <h2>Frequently asked questions</h2>
+        <h3>Are my images uploaded to a server?</h3>
+        <p>Not by default. Images are compressed in your own browser. Cloud mode is optional and stores images only temporarily.</p>
+        <h3>Which image formats are supported?</h3>
+        <p>JPEG, PNG, WebP, AVIF and SVG.</p>
+        <p><noscript>PixelSmart needs JavaScript to compress images. Please enable it in your browser.</noscript></p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

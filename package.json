@@ -1,0 +1,23 @@
+{
+  "name": "pixelsmart-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PixelSmart Universal Image Optimization Platform (Core Engine, API/CDN, SaaS Dashboard, Browser Extension, SDKs, WordPress Plugin)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w @pixelsmart/shared-types && npm run build -w @pixelsmart/image-engine && npm run build -w @pixelsmart/sdk && npm run build -w @pixelsmart/api && npm run build -w @pixelsmart/dashboard && npm run build -w @pixelsmart/extension && npm run build --prefix integrations/figma",
+    "build:vercel": "npm run build -w @pixelsmart/shared-types && npm run build -w @pixelsmart/image-engine && npm run build -w @pixelsmart/api && npm run build -w @pixelsmart/extension && npm install --prefix integrations/figma --no-audit --no-fund && npm run build --prefix integrations/figma && node scripts/pack.mjs && npm run build -w @pixelsmart/dashboard",
+    "pack:releases": "npm run build && node scripts/pack.mjs",
+    "test": "npm run test -w @pixelsmart/image-engine && npm run test -w @pixelsmart/sdk && npm run test -w @pixelsmart/api && npm run test -w @pixelsmart/extension && npm run test --prefix integrations/figma",
+    "dev:api": "npm run dev --workspace=@pixelsmart/api",
+    "dev:dashboard": "npm run dev --workspace=@pixelsmart/dashboard",
+    "build:extension": "npm run build --workspace=@pixelsmart/extension"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

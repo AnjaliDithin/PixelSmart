@@ -1,0 +1,13 @@
+{
+  "name": "PixelSmart Image Optimizer",
+  "id": "1714998741168729689",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["https://pixelsmart.vercel.app"],
+    "devAllowedDomains": ["http://localhost:4100", "https://pixelsmart.vercel.app"]
+  }
+}
